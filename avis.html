@@ -41,6 +41,7 @@ a{color:var(--acc)}
  <input type="hidden" name="_subject" value="Nouvel avis sur Ma maison en 3D">
  <input type="hidden" name="_template" value="table">
  <input type="hidden" name="_captcha" value="false">
+ <input type="hidden" name="_next" value="https://moustaphaadiop2001-prog.github.io/ma-maison-senegal/avis.html?merci=1">
  <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 
  <fieldset><legend>1. Avez-vous compris tout seul comment utiliser l'outil ?</legend>
@@ -79,10 +80,15 @@ a{color:var(--acc)}
 <script>
 document.getElementById('dev').value=navigator.userAgent.slice(0,160);
 const f=document.getElementById('f');
-f.addEventListener('submit',async e=>{e.preventDefault();const b=document.getElementById('go');b.disabled=true;b.textContent='Envoi…';document.getElementById('err').style.display='none';
- try{const r=await fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)});const j=await r.json().catch(()=>({}));
-  if(!r.ok||j.success==='false'||j.success===false)throw new Error(j.message||'erreur');f.style.display='none';document.getElementById('ok').style.display='block';scrollTo(0,0)}
- catch(err){const e=document.getElementById('err');e.style.display='block';let d=e.querySelector('small');if(!d){d=document.createElement('small');d.style.cssText='display:block;color:#888;margin-top:4px';e.appendChild(d)}d.textContent='Détail : '+String(err&&err.message||err).slice(0,160);b.disabled=false;b.textContent='Envoyer mon avis'}});
+const showOk=()=>{f.style.display='none';document.getElementById('ok').style.display='block';scrollTo(0,0)};
+if(/[?&]merci/.test(location.search))showOk();
+let viaForm=false;
+f.addEventListener('submit',async e=>{if(viaForm)return;e.preventDefault();const b=document.getElementById('go');b.disabled=true;b.textContent='Envoi…';document.getElementById('err').style.display='none';
+ const ac=new AbortController(),t=setTimeout(()=>ac.abort(),10000);
+ try{const r=await fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f),signal:ac.signal});clearTimeout(t);const j=await r.json().catch(()=>({}));
+  if(!r.ok||j.success==='false'||j.success===false)throw new Error(j.message||'erreur');showOk()}
+ catch(err){clearTimeout(t);/* repli : envoi classique, qui marche aussi quand l'envoi rapide est lent ou refusé */
+  b.textContent='Envoi… (encore quelques secondes)';viaForm=true;HTMLFormElement.prototype.submit.call(f)}});
 </script>
 </body>
 </html>
