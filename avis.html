@@ -31,18 +31,14 @@ button:disabled{opacity:.6}
 #ok{display:none;text-align:center;padding:40px 10px}#ok b{font-size:26px;display:block;margin-bottom:8px}
 #err{display:none;color:light-dark(#b3261e,#ff8a80);margin-top:10px}
 a{color:var(--acc)}
+.btnl{display:inline-block;padding:10px 14px;border-radius:12px;border:1px solid #d9cdb8;background:#fff;color:inherit;font:inherit;font-weight:600;text-decoration:none;margin:4px 4px 0 0;cursor:pointer}
 </style>
 </head>
 <body>
 <main>
-<form id="f" action="https://formsubmit.co/moustaphaadiop2001@gmail.com" method="POST">
+<form id="f">
  <h1>Votre avis sur l'outil</h1>
  <p class="lead">6 questions, environ 2 minutes. Seule la première est obligatoire. Merci !</p>
- <input type="hidden" name="_subject" value="Nouvel avis sur Ma maison en 3D">
- <input type="hidden" name="_template" value="table">
- <input type="hidden" name="_captcha" value="false">
- <input type="hidden" name="_next" value="https://moustaphaadiop2001-prog.github.io/ma-maison-senegal/avis.html?merci=1">
- <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 
  <fieldset><legend>1. Avez-vous compris tout seul comment utiliser l'outil ?</legend>
   <div class="ch"><label><input type="radio" name="1. Compris seul" value="Oui, facilement" required>Oui, facilement</label><label><input type="radio" name="1. Compris seul" value="Oui, avec un peu de peine">Avec un peu de peine</label><label><input type="radio" name="1. Compris seul" value="Non">Non</label></div>
@@ -71,24 +67,21 @@ a{color:var(--acc)}
 
  <fieldset><legend>Votre prénom (facultatif)</legend><input type="text" name="Prénom" placeholder="Pour savoir qui remercier"></fieldset>
  <input type="hidden" name="Appareil" id="dev">
- <button type="submit" id="go">Envoyer mon avis</button>
- <p id="err">L'envoi n'a pas marché. Vérifiez la connexion et réessayez, ou répondez directement sur WhatsApp.</p>
+ <button type="submit" id="go">Envoyer par WhatsApp</button>
+ <p class="sm" style="text-align:center;margin:8px 0 0">WhatsApp s'ouvre avec vos réponses déjà écrites : il ne reste qu'à toucher « Envoyer ».</p>
  <p class="sm" style="text-align:center;margin-top:14px">Vos réponses sont envoyées seulement à la personne qui vous a partagé l'outil. <a href="./">Revenir à l'outil</a></p>
 </form>
-<div id="ok"><b>Merci beaucoup !</b>Votre avis a bien été envoyé.<p><a href="./">Revenir à l'outil</a></p></div>
+<div id="ok"><b>Dernière étape</b>Dans WhatsApp, touchez « Envoyer » pour transmettre vos réponses. Merci beaucoup !<p><a id="wa" class="btnl" href="#">Rouvrir WhatsApp</a> <button type="button" id="cp" class="btnl">Copier mes réponses</button></p><p class="sm" id="cpm"></p><p><a href="./">Revenir à l'outil</a> · <a href="avis.html">Modifier mes réponses</a></p></div>
 </main>
 <script>
+const WA_NUM='33768880635';
 document.getElementById('dev').value=navigator.userAgent.slice(0,160);
 const f=document.getElementById('f');
-const showOk=()=>{f.style.display='none';document.getElementById('ok').style.display='block';scrollTo(0,0)};
-if(/[?&]merci/.test(location.search))showOk();
-let viaForm=false;
-f.addEventListener('submit',async e=>{if(viaForm)return;e.preventDefault();const b=document.getElementById('go');b.disabled=true;b.textContent='Envoi…';document.getElementById('err').style.display='none';
- const ac=new AbortController(),t=setTimeout(()=>ac.abort(),10000);
- try{const r=await fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f),signal:ac.signal});clearTimeout(t);const j=await r.json().catch(()=>({}));
-  if(!r.ok||j.success==='false'||j.success===false)throw new Error(j.message||'erreur');showOk()}
- catch(err){clearTimeout(t);/* repli : envoi classique, qui marche aussi quand l'envoi rapide est lent ou refusé */
-  b.textContent='Envoi… (encore quelques secondes)';viaForm=true;HTMLFormElement.prototype.submit.call(f)}});
+function texte(){const g=new Map();for(const[k,v]of new FormData(f)){const t=String(v).trim();if(!t||k==='Appareil')continue;g.set(k,(g.has(k)?g.get(k)+', ':'')+t)}
+ const L=['*Avis sur Ma maison en 3D*'];for(const[k,v]of g)L.push(`${k} : ${v}`);return L.join('\n')}
+f.addEventListener('submit',e=>{e.preventDefault();const msg=texte(),u='https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(msg);
+ document.getElementById('wa').href=u;window.__msg=msg;f.style.display='none';document.getElementById('ok').style.display='block';scrollTo(0,0);location.href=u});
+document.getElementById('cp').addEventListener('click',async()=>{const m=document.getElementById('cpm');try{await navigator.clipboard.writeText(window.__msg||texte());m.textContent='Copié. Collez-le dans un message WhatsApp ou un SMS.'}catch(e){m.textContent=window.__msg||texte()}});
 </script>
 </body>
 </html>
