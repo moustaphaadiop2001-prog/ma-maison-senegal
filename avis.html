@@ -82,7 +82,7 @@ const f=document.getElementById('f');
 f.addEventListener('submit',async e=>{e.preventDefault();const b=document.getElementById('go');b.disabled=true;b.textContent='Envoi…';document.getElementById('err').style.display='none';
  try{const r=await fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)});const j=await r.json().catch(()=>({}));
   if(!r.ok||j.success==='false'||j.success===false)throw new Error(j.message||'erreur');f.style.display='none';document.getElementById('ok').style.display='block';scrollTo(0,0)}
- catch(err){document.getElementById('err').style.display='block';b.disabled=false;b.textContent='Envoyer mon avis'}});
+ catch(err){const e=document.getElementById('err');e.style.display='block';let d=e.querySelector('small');if(!d){d=document.createElement('small');d.style.cssText='display:block;color:#888;margin-top:4px';e.appendChild(d)}d.textContent='Détail : '+String(err&&err.message||err).slice(0,160);b.disabled=false;b.textContent='Envoyer mon avis'}});
 </script>
 </body>
 </html>
