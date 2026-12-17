@@ -228,6 +228,26 @@ aside{background:light-dark(#fffdf9,#24211d)}
 #ulbar .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#ulbar input[type=text],#ulbar select{height:40px;border-radius:10px;border:1px solid var(--line,#ccc);padding:0 8px;font:inherit;background:var(--bg);color:var(--ink)}
 .ulop{display:inline-flex;align-items:center;gap:6px;font-size:13px}.ulop input{width:90px}
 #stage.ulo #hint{bottom:auto;top:62px}
+#agw{position:absolute;left:50%;bottom:46px;transform:translateX(-50%);z-index:3;max-width:calc(100% - 20px)}
+#agw[hidden],#stage.v #agw,#stage.ulo #agw{display:none}
+#agb{display:flex;align-items:center;gap:10px;height:48px;padding:0 20px 0 14px;border:0;border-radius:24px;background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:600;box-shadow:0 4px 18px rgba(0,0,0,.22);cursor:pointer;white-space:nowrap;max-width:100%;overflow:hidden}
+#agb .agi{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font-size:15px;flex:none}
+#agb span:last-child{overflow:hidden;text-overflow:ellipsis}
+#agx{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:min(560px,calc(100% - 20px));max-height:min(70%,560px);display:flex;flex-direction:column;background:var(--card);color:var(--ink);border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,.3);z-index:5}
+#agx[hidden]{display:none}
+#stage.ago #hint{bottom:auto;top:62px}
+.agh{display:flex;align-items:center;gap:8px;padding:10px 10px 6px 14px}.agh b{font-size:16px}.agh small{flex:1;color:var(--mute);font-size:12px}
+#agl{flex:1;overflow:auto;padding:4px 12px;display:flex;flex-direction:column;gap:8px;min-height:60px}
+.agmsg{display:flex;flex-direction:column;align-items:flex-start;gap:4px}.agmsg.u{align-items:flex-end}
+.agbub{max-width:88%;padding:8px 12px;border-radius:14px;background:var(--bg);white-space:pre-line;font-size:14px;line-height:1.4}
+.agmsg.u .agbub{background:var(--acc);color:#fff}
+.agu{font-size:13px;min-height:34px;padding:0 10px}
+#ags{display:flex;gap:6px;overflow-x:auto;padding:6px 12px;scrollbar-width:none}
+.agc{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+#agf{display:flex;gap:6px;padding:8px 10px 10px;align-items:flex-end}
+#agt{flex:1;resize:none;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);min-height:44px;max-height:120px}
+#agmic.rec{background:#b3261e;color:#fff}
+@media (max-width:820px){#agw{bottom:8px}#stage:not(.ago) #hint{bottom:62px}#agb{height:46px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -1361,7 +1381,7 @@ function init(){
  hemi=new THREE.HemisphereLight(0xdfeaf5,0xc9a574,.6);scene.add(hemi);amb=new THREE.AmbientLight(0xffffff,.15);scene.add(amb);
  sun=new THREE.DirectionalLight(0xfff1dd,1.6);sun.castShadow=true;sun.shadow.mapSize.set(mob?1024:2048,mob?1024:2048);const sc=sun.shadow.camera;sc.left=-18;sc.right=18;sc.top=18;sc.bottom=-18;sc.near=1;sc.far=90;sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;scene.add(sun,sun.target);
  head=new THREE.PointLight(0xfff0d8,0,9,1.5);camP.add(head);scene.add(camP);
- bindPointer();ulBind();
+ bindPointer();ulBind();agUI();
  ctlP=new THREE.OrbitControls(camP,cv);ctlP.target.set(5,3,6);ctlP.enableDamping=true;ctlP.maxPolarAngle=Math.PI*.495;ctlP.minDistance=2;ctlP.maxDistance=90;ctlP.update();
  ctlO=new THREE.OrbitControls(camO,cv);ctlO.enableRotate=false;ctlO.screenSpacePanning=true;ctlO.enabled=false;ctlO.mouseButtons={LEFT:THREE.MOUSE.PAN,MIDDLE:THREE.MOUSE.DOLLY,RIGHT:THREE.MOUSE.PAN};ctlO.touches={ONE:THREE.TOUCH.PAN,TWO:THREE.TOUCH.DOLLY_PAN};
  let bad=false;try{const s=localStorage.getItem('r1cfg');if(s){let o=null;try{o=validState(JSON.parse(s))}catch(e){}if(o){S=o;if(!S.orOK){S.orient='E';S.orOK=1}}else{bad=true;try{localStorage.setItem('r1cfg_bad',s);localStorage.removeItem('r1cfg')}catch(e){}}}}catch(e){}
@@ -2580,7 +2600,322 @@ function ulBind(){const cv=$('#cv'),bar=$('#ulbar');
   else if(UL.mode==='draw'){const q=ulSnap(p);if(!UL.pts.length){UL.pts=[q];UL.hover=null;ulMarks()}else{const a=UL.pts[0];UL.pts=[];UL.hover=null;ulMarks();ulAddRoom(a,q)}}};
  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up)}
 
-window.__cfg={UL,ulImport,openPlanImport,ulCal,ulAddRoom,get camO(){return camO},openTools,openFin,openChantier,openDevis,openGuide,phases,validState,planIssues,dvPage,saveFile,soilOf,openWelcome,setLang,openPJ,packCode,unpackCode,pjAll,regInfo,openWiz,openDossier,makePages,presetState,selRoom:id=>{sel=id;UI.tab="piece";renderPanel();renderLv();commit()},openLieu,pickPt,get LM(){return LM},terrain,analyse,setSite,get ETU(){return ETU},get SITE(){return SITE},get TOUR(){return TOUR},buildTour,get S(){return S},get B(){return BUD},get ST(){return ST},setMode,UI,applyVis,commit,renderer,get scene(){return scene},get camP(){return camP},get ctlP(){return ctlP},setCam,preset,addLevel,addEnsuite,splitRoom,findRoom,REF:()=>REF};
+/* ===================================================================
+   ASSISTANT : l'utilisateur décrit ce qu'il veut, l'outil le fait.
+   Deux cerveaux pour les mêmes actions :
+   - compréhension intégrée du français (gratuite, hors connexion) ;
+   - Claude (capacité « sample ») quand l'outil est ouvert dans Claude.
+   Chaque demande = un seul retour en arrière possible.
+   =================================================================== */
+const AG={hist:[],busy:false,last:null,sample:null,dict:null,open:false,lieux:null,u0:null};
+
+/* ---------- texte ---------- */
+const NUMW={zero:0,un:1,une:1,deux:2,trois:3,quatre:4,cinq:5,six:6,sept:7,huit:8,neuf:9,dix:10,onze:11,douze:12,treize:13,quatorze:14,quinze:15,seize:16,vingt:20,trente:30,quarante:40,cinquante:50,soixante:60,cent:100};
+function agNorm(s){let t=String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ t=t.replace(/[’']/g,' ').replace(/(\d)\s*,\s*(\d)/g,'$1.$2').replace(/(\d)\s*[x×*]\s*(\d)/g,'$1 x $2');
+ t=t.replace(/\b(\d{1,3})((?:[ .]\d{3})+)\b/g,(m,a,b)=>a+b.replace(/[ .]/g,''));      // 40 000 000 -> 40000000
+ t=t.replace(/[;!?]/g,',').replace(/[^a-z0-9.+%,\s]/g,' ').replace(/\s*,\s*/g,' , ').replace(/\s+/g,' ').trim();
+ t=t.replace(/\b(d |de )?un (metre|m)\b/g,'de 1 m').replace(/\bun demi metre\b/g,'de 0.5 m');
+ t=t.replace(/\b(vingt|trente|quarante|cinquante|soixante)[ -]et[ -]un\b/g,(m,a)=>String(NUMW[a]+1));
+ t=t.replace(/\b(vingt|trente|quarante|cinquante|soixante)[ -](deux|trois|quatre|cinq|six|sept|huit|neuf)\b/g,(m,a,b)=>String(NUMW[a]+NUMW[b]));
+ t=t.replace(/\b(deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|vingt|trente|quarante|cinquante|soixante|cent)\b/g,m=>String(NUMW[m]));
+ t=t.replace(/\b(\d+)\s*m\s*(\d{1,2})\b/g,(m,a,b)=>a+'.'+b);                           // 3m50 -> 3.50
+ return t}
+const ORD={premier:1,premiere:1,'1er':1,'1re':1,'1ere':1,deuxieme:2,second:2,seconde:2,'2e':2,'2eme':2,troisieme:3,'3e':3,'3eme':3,quatrieme:4,'4e':4,'4eme':4,cinquieme:5,'5e':5,sixieme:6,'6e':6};
+
+/* ---------- vocabulaire ---------- */
+const AG_TYPES=[
+ ['sdb',/\b(salles? de bains?|salles? d eau|sdb|douches?)\b/],
+ ['wc',/\b(wc|toilettes?|w c)\b/],
+ ['chambre',/\b(chambres?|suite parentale|pieces? a dormir)\b/],
+ ['salon',/\b(salons?|sejours?|living|salle a manger|salle de sejour)\b/],
+ ['cuisine',/\b(cuisines?)\b/],
+ ['bureau',/\b(bureaux?)\b/],
+ ['escalier',/\b(escaliers?)\b/],
+ ['hall',/\b(halls?|couloirs?|entrees?|degagements?|paliers?)\b/],
+ ['rangement',/\b(rangements?|debarras|placards?|dressings?|stockage)\b/],
+ ['magasin',/\b(boutiques?|commerces?|magasins?|locaux? commercia(l|ux))\b/],
+ ['patio',/\b(patios?|cours? interieures?)\b/],
+ ['balcon',/\b(balcons?|loggias?)\b/]];
+const AG_FLOORS=[['beton-cire',/\bbeton cire\b/],['ciment',/\bcarreaux? de ciment\b/],['terre-cuite',/\bterre cuite|tomettes?\b/],['mosaique',/\bmosaique\b/],['marbre',/\bmarbre\b/],['granito',/\bgranito\b/],['parquet',/\bparquet|sol en bois|plancher\b/],['chape',/\bchape|sol brut|beton brut\b/],['gres-gris',/\b(gres|carrelage|carreaux) gris\b/],['gres-beige',/\b(gres|carrelage|carreaux)\b/]];
+const AG_COL={blanc:'#ffffff',blanche:'#ffffff',creme:'#f2ece0',ivoire:'#f6f1e7',beige:'#e8d5b0',sable:'#e4c28c',jaune:'#f1d7b6',ocre:'#d9a066',orange:'#e4b98f',saumon:'#f2c6c0',rose:'#f2c6c0',terracotta:'#c46a4a',rouge:'#c46a4a',brique:'#c46a4a',vert:'#a8c3b0',verte:'#a8c3b0',olive:'#6b7f4c',bleu:'#9cc0cf',bleue:'#9cc0cf','bleu clair':'#cfe0ea','bleu ciel':'#cfe0ea','bleu fonce':'#2f5d6e','bleu nuit':'#2f5d6e',petrole:'#2f5d6e',gris:'#b9b3a9',grise:'#b9b3a9',lilas:'#e9e3f0',mauve:'#e9e3f0',violet:'#e9e3f0',marron:'#8a5a3c',brun:'#8a5a3c',chocolat:'#4a4038',noir:'#4a4038',noire:'#4a4038'};
+const agColor=t=>{let best=null;for(const k of Object.keys(AG_COL).sort((a,b)=>b.length-a.length))if(new RegExp('\\b'+k+'\\b').test(t)){best=k;break}return best};
+function nearest(list,hex){const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16));const a=h(hex);let b=list[0],bd=1e9;for(const c of list){const v=h(c),d=(v[0]-a[0])**2+(v[1]-a[1])**2+(v[2]-a[2])**2;if(d<bd){bd=d;b=c}}return b}
+const AG_EQ=[['clim',/\b(clim|climatisation|climatiseurs?|climatise[es]*)\b/],['ventilo',/\bventilateurs?|ventilos?\b/],['tv',/\b(tele|televiseur|tv)\b/],['bureau',/\b(table de travail)\b/]];
+const AG_OPT=[['solaire',/\b(panneaux? solaires?|photovoltaique|energie solaire|solaire)\b/],['chauffe',/\bchauffe eau( solaire)?\b/],['reservoir',/\b(reservoir|surpresseur|bache a eau|citerne d eau)\b/],['portail',/\b(portail|cloture)\b/],['r2',/\b(etage de plus plus tard|agrandir plus tard|prevoir un etage|pret pour un etage)\b/],['cour',/\b(cour carrelee|carreler la cour|carrelage de la cour)\b/]];
+
+/* ---------- niveaux ---------- */
+function agLevel(t){if(/\b(rdc|rez de chaussee|en bas|plain pied|au sol)\b/.test(t))return 0;
+ let m=t.match(/\br\s*\+\s*(\d)\b/);if(m)return +m[1];
+ m=t.match(/\b(\d)\s*(e|eme|er|ere)?\s*etage\b/);if(m)return +m[1];
+ for(const[k,v]of Object.entries(ORD))if(new RegExp('\\b'+k+' etage\\b').test(t))return v;
+ if(/\b(a l etage|en haut|l etage|etage)\b/.test(t))return 1;
+ if(/\bdernier etage|tout en haut\b/.test(t))return S.levels.length-1;return null}
+const lvTxt=i=>i===0?'au rez-de-chaussée':i===1?'au 1er étage':`au ${i}e étage`;
+
+/* ---------- pièces ---------- */
+const allRooms=()=>S.levels.flatMap((L,li)=>L.rooms.map(r=>({r,L,li})));
+function agType(t){let best=null,bi=1e9;for(const[k,re]of AG_TYPES){const m=t.match(re);if(m&&m.index<bi){bi=m.index;best=k}}return best}
+function agRoom(t,opt={}){ // trouve la pièce dont parle la phrase
+ const all=allRooms(),lv=agLevel(t);
+ // 1) nom exact (le plus long d'abord)
+ const byName=all.map(x=>({...x,n:agNorm(x.r.name)})).filter(x=>x.n.length>=3).sort((a,b)=>b.n.length-a.n.length);
+ for(const x of byName)if(new RegExp('\\b'+x.n.replace(/[.+]/g,'\\$&')+'\\b').test(t)&&(lv==null||x.li===lv))return{...x,how:'name'};
+ if(/\bparent/.test(t)){const x=all.find(x=>/parent/i.test(agNorm(x.r.name)));if(x)return{...x,how:'name'}}
+ // 2) type + numéro ou ordinal
+ const ty=agType(t);if(!ty){if(/\b(la piece|cette piece|elle|la|le)\b/.test(t)&&opt.pron){const s=sel&&findRoom(sel);if(s)return{r:s.r,L:s.L,li:s.li};if(AG.last){const x=all.find(x=>x.r.id===AG.last);if(x)return x}}return null}
+ let c=all.filter(x=>x.r.type===ty&&(lv==null||x.li===lv));if(!c.length)return null;
+ let m=t.match(new RegExp(AG_TYPES.find(a=>a[0]===ty)[1].source+'\\s+(?:n\\s*|numero\\s*)?(\\d)\\b'));
+ if(m){const n=+m[m.length-1];const x=c.find(x=>new RegExp('\\b'+n+'$').test(x.r.name.trim()));if(x)return{...x,how:'num'};if(c[n-1])return{...c[n-1],how:'num'}}
+ for(const[k,v]of Object.entries(ORD))if(new RegExp('\\b'+k+'\\b').test(t)&&c[v-1])return c[v-1];
+ if(/\b(plus grande?|grande)\b/.test(t))return c.slice().sort((a,b)=>b.r.w*b.r.d-a.r.w*a.r.d)[0];
+ if(/\b(plus petite?|petite)\b/.test(t))return c.slice().sort((a,b)=>a.r.w*a.r.d-b.r.w*b.r.d)[0];
+ const s=sel&&c.find(x=>x.r.id===sel);return s||c[0]}
+function agDims(t){let m=t.match(/(\d+(?:\.\d+)?)\s*(?:m|metres?)?\s*(?:x|sur|par|fois)\s*(\d+(?:\.\d+)?)/);if(m)return[+m[1],+m[2]];
+ m=t.match(/(\d+(?:\.\d+)?)\s*(?:m2|m 2|metres? carres?)\b/);if(m){const a=+m[1],s=Math.sqrt(a);return[+s.toFixed(2),+(a/s).toFixed(2)]}return null}
+function freeSpot(L,w,d){for(let y=0;y<=S.plot.d-d+.001;y+=.25)for(let x=0;x<=S.plot.w-w+.001;x+=.25)if(!L.rooms.some(q=>x<q.x+q.w-EPS&&x+w>q.x+EPS&&y<q.y+q.d-EPS&&y+d>q.y+EPS))return{x,y};return null}
+const DEFSZ={chambre:[3.5,3.5],salon:[5,4],cuisine:[3,3],sdb:[2,2.5],wc:[1.2,1.5],bureau:[3,3],rangement:[1.5,2],magasin:[3.5,4],hall:[2,3],escalier:[2.6,3],patio:[2,2],balcon:[2,1.2]};
+
+/* ---------- actions (communes aux deux cerveaux) ---------- */
+const A={
+ ajouter_piece({type,niveau,largeur,profondeur,nom}){if(!TYPES[type])throw new Error('type de pièce inconnu');const li=Math.max(0,Math.min(S.levels.length-1,niveau??(type==='magasin'?0:UI.focus==='all'?0:UI.focus)));const L=S.levels[li];
+  let[w,d]=[largeur,profondeur];if(!(w>0&&d>0))[w,d]=DEFSZ[type]||[3,3];w=Math.max(.8,Math.min(S.plot.w,+w));d=Math.max(.8,Math.min(S.plot.d,+d));
+  let p=freeSpot(L,w,d),rot=false;if(!p&&w!==d){p=freeSpot(L,d,w);if(p){[w,d]=[d,w];rot=true}}
+  if(!p){let k=.9;while(!p&&k>.5){p=freeSpot(L,+(w*k).toFixed(2),+(d*k).toFixed(2));if(p){w=+(w*k).toFixed(2);d=+(d*k).toFixed(2)}k-=.1}}
+  if(!p)return`Plus de place libre ${lvTxt(li)} pour ${TYPES[type].n.toLowerCase()} : réduisez ou supprimez une pièce d'abord.`;
+  const n=R(type,p.x,p.y,w,d,nom||TYPES[type].n+' '+(S.levels.flatMap(L=>L.rooms).filter(q=>q.type===type).length+1));L.rooms.push(n);AG.last=n.id;sel=n.id;
+  return`J'ai ajouté « ${n.name} » ${lvTxt(li)} (${fr(w,1)} × ${fr(d,1)} m)${rot?', tournée pour tenir':''}.`},
+ supprimer_piece({piece}){const x=agFind(piece);if(!x)return`Je ne trouve pas « ${piece} ».`;if(x.L.rooms.length<=1)return`${x.r.name} est la seule pièce du niveau : je la garde.`;x.L.rooms.splice(x.L.rooms.indexOf(x.r),1);if(sel===x.r.id)sel=null;return`J'ai supprimé « ${x.r.name} ».`},
+ modifier_piece({piece,largeur,profondeur,nom,type,sol,peinture,niveau}){const x=agFind(piece);if(!x)return`Je ne trouve pas « ${piece} ».`;const r=x.r,out=[];AG.last=r.id;sel=r.id;
+  const num=(v,cur)=>{if(v==null||v==='')return cur;const s=String(v).trim();if(/^[+-]/.test(s))return cur+parseFloat(s);if(/%$/.test(s))return cur*parseFloat(s)/100;return parseFloat(s)};
+  if(largeur!=null||profondeur!=null){const w=Math.max(.8,num(largeur,r.w)),d=Math.max(.8,num(profondeur,r.d));const n1=agResize(x.L,r,'x',w-r.w),n2=agResize(x.L,r,'y',d-r.d);out.push(`${fr(r.w,2)} × ${fr(r.d,2)} m`);const nb=[...new Set([...n1,...n2])];if(nb.length)out.push('les murs de '+nb.map(n=>'« '+n+' »').join(', ')+' suivent')}
+  if(type&&TYPES[type]&&type!==r.type){r.type=type;r.floor=TYPES[type].f;r.wall=TYPES[type].c;if(!nom)r.name=TYPES[type].n;out.push('devient '+TYPES[type].n.toLowerCase())}
+  if(nom){r.name=String(nom).slice(0,40);out.push('renommée')}
+  if(sol&&FLOORS[sol]){r.floor=sol;out.push('sol '+FLOORS[sol].n.toLowerCase())}
+  if(peinture){r.wall=nearest(PAINTS,peinture.startsWith('#')?peinture:AG_COL[agNorm(peinture)]||'#efe4d2');out.push('murs repeints')}
+  if(niveau!=null&&niveau!==x.li){const li=Math.max(0,Math.min(S.levels.length-1,niveau)),L=S.levels[li],p=freeSpot(L,r.w,r.d);if(!p)out.push(`pas de place ${lvTxt(li)}`);else{x.L.rooms.splice(x.L.rooms.indexOf(r),1);r.x=p.x;r.y=p.y;L.rooms.push(r);out.push('déplacée '+lvTxt(li))}}
+  return`${r.name} : ${out.join(', ')||'rien à changer'}.`},
+ niveaux({nombre}){const n=Math.max(1,Math.min(4,Math.round(nombre)));if(n===S.levels.length)return`La maison a déjà ${n} niveau${n>1?'x':''}.`;
+  while(S.levels.length<n){const top=S.levels[S.levels.length-1],c=JSON.parse(JSON.stringify(top));let k=allRooms().filter(x=>x.r.type==='chambre').length;c.rooms.forEach(r=>{r.id='r'+(uid++);if(r.type==='chambre')r.name='Chambre '+(++k);r.link=null});c.rooms=c.rooms.filter(r=>r.type!=='magasin');S.levels.push(c)}
+  while(S.levels.length>n)S.levels.pop();UI.focus='all';return n===1?'Maison de plain-pied (un seul niveau).':`La maison passe en R+${n-1} (${n} niveaux).`},
+ plan_type({modele}){if(!TPL[modele])throw new Error('modèle inconnu');const keep={};KEEP.forEach(k=>{if(S[k]!==undefined)keep[k]=S[k]});S=presetState(modele);Object.assign(S,keep);S.tpl=modele;fixUid();sel=null;UI.focus='all';return`Plan type « ${TPL[modele].n} » appliqué à votre terrain.`},
+ terrain({largeur,profondeur}){const w=Math.max(6,Math.min(30,+largeur)),d=Math.max(8,Math.min(40,+profondeur));S.plot={w,d};const keep={};KEEP.forEach(k=>{if(S[k]!==undefined)keep[k]=S[k]});const t=S.tpl||'ref';S=presetState(t);Object.assign(S,keep);S.plot={w,d};S.tpl=t;fixUid();sel=null;return`Terrain de ${fr(w,1)} × ${fr(d,1)} m : le plan a été adapté.`},
+ finitions({standing,menuiseries,facade,accent,plafond,peinture_qualite,mode}){const o=[];
+  if(standing&&STAND[standing]){S.standing=standing;o.push('standing '+STAND[standing].n.toLowerCase())}
+  if(menuiseries&&MENUIS[menuiseries]){S.menuis=menuiseries;o.push('menuiseries '+MENUIS[menuiseries].n.toLowerCase())}
+  if(facade){S.facade=nearest(FACADES,facade.startsWith('#')?facade:AG_COL[agNorm(facade)]||'#e8d5b0');o.push('façade repeinte')}
+  if(accent){S.accent=nearest(ACCENTS,accent.startsWith('#')?accent:AG_COL[agNorm(accent)]||'#8a5a3c');o.push('encadrements repeints')}
+  if(plafond&&CEIL[plafond]){S.ceil=plafond;o.push('plafond : '+CEIL[plafond].n.toLowerCase())}
+  if(peinture_qualite&&PAINTQ[peinture_qualite]){S.paintq=peinture_qualite;o.push('peinture '+PAINTQ[peinture_qualite].n.toLowerCase())}
+  if(mode==='tacheron'||mode==='entreprise'){S.mode=mode;o.push(mode==='tacheron'?'construction par un tâcheron':'construction par une entreprise')}
+  return o.length?o.join(', ').replace(/^./,c=>c.toUpperCase())+'.':'Rien à changer.'},
+ sol({sol,pieces}){if(!FLOORS[sol])throw new Error('sol inconnu');const L=agPick(pieces||'seches');L.forEach(x=>x.r.floor=sol);return`${FLOORS[sol].n} posé dans ${agPlural(L,pieces)}.`},
+ peinture({couleur,pieces}){const c=nearest(PAINTS,couleur.startsWith('#')?couleur:AG_COL[agNorm(couleur)]||'#efe4d2');const L=agPick(pieces||'toutes');L.forEach(x=>x.r.wall=c);return`Murs repeints dans ${agPlural(L,pieces)}.`},
+ equipement({cle,actif,pieces}){const L=agPick(pieces||(cle==='clim'?'chambre':'toutes')).filter(x=>(EQ[x.r.type]||[]).some(i=>i.k===cle));if(!L.length)return'Aucune pièce concernée.';L.forEach(x=>{x.r.eq=x.r.eq||{};x.r.eq[cle]=!!actif});const it=(EQ[L[0].r.type]||[]).find(i=>i.k===cle);return`${it?it.n:cle} ${actif?'ajouté':'retiré'} dans ${agPlural(L,pieces)}.`},
+ option({id,actif}){const o=OPTS.find(o=>o.id===id);if(!o)throw new Error('option inconnue');S.opts=S.opts||{};S.opts[id]=actif?1:0;if(!actif)delete S.opts[id];return`${o.n} : ${actif?'ajouté au budget':'retiré'}.`},
+ protections({choix}){if(choix==='aucune'){S.prot={};return'Protections retirées.'}const b=document.createElement('button');b.dataset.act=choix==='toutes'?'protAll':'protReco';b.hidden=true;$('#pb').appendChild(b);UNDO.length;b.click();b.remove();return choix==='toutes'?'Toutes les protections ajoutées.':'Protections recommandées pour ce terrain ajoutées.'},
+ famille({personnes}){S.pers=Math.max(1,Math.min(40,Math.round(personnes)));const ch=allRooms().filter(x=>x.r.type==='chambre').length,need=Math.ceil(S.pers/2);return`Famille de ${S.pers} personnes : ${ch>=need?`vos ${ch} chambres suffisent`:`comptez environ ${need} chambres (vous en avez ${ch})`}.`},
+ async lieu({nom}){const p=await agPlace(nom);if(!p)return`Je ne trouve pas « ${nom} » parmi les localités du Sénégal.`;await setSite(p,true);return`Lieu : ${p.name}. Risques, climat et prix sont recalculés.`},
+ budget_cible({montant}){const T=+montant;if(!(T>1e6))throw new Error('montant invalide');fixUid();filled.clear();build();const keep={st:S.standing,c:S.ceil,p:S.paintq};const combos=[];
+  for(const st of['haut','moyen','eco'])for(const c of['staff','platre','aucun'])for(const p of['deco','lavable','standard'])combos.push({st,c,p,sc:{haut:6,moyen:3,eco:0}[st]+{staff:2,platre:1,aucun:0}[c]+{deco:2,lavable:1,standard:0}[p]});
+  combos.sort((a,b)=>b.sc-a.sc);let pick=null,low=null;for(const k of combos){S.standing=k.st;S.ceil=k.c;S.paintq=k.p;const t=calc(ST).tot;if(!low||t<low.t)low={...k,t};if(t<=T){pick={...k,t};break}}
+  const k=pick||low;S.standing=k.st;S.ceil=k.c;S.paintq=k.p;S.cible=T;
+  const d=`standing ${STAND[k.st].n.toLowerCase()}, plafond ${CEIL[k.c].n.toLowerCase()}, peinture ${PAINTQ[k.p].n.toLowerCase()}`;
+  return pick?`Budget visé ${MF(T)} FCFA : j'ai choisi ${d}, soit ${MF(k.t)} FCFA.`:`Même au plus simple (${d}), la maison coûte ${MF(k.t)} FCFA, ${MF(k.t-T)} de plus que ${MF(T)}. Pour descendre encore : moins de pièces, un niveau de moins ou un tâcheron.`},
+ ouvrir({quoi}){const f={dossier:openDossier,financement:openFin,chantier:openChantier,devis:openDevis,conseils:openGuide,plan:openPlanImport,projets:openPJ,lieu:openLieu}[quoi];
+  if(f){setTimeout(f,60);return'J\'ouvre '+({dossier:'le dossier PDF',financement:'le financement',chantier:'le suivi de chantier',devis:'les devis',conseils:'les démarches et conseils',plan:'l\'import de votre plan',projets:'vos projets',lieu:'le choix du lieu'})[quoi]+'.'}
+  const t={risques:'risques',budget:'budget',pieces:'piece',etages:'etages',finitions:'fin',affichage:'vue'}[quoi];if(t){UI.tab=t;renderPanel();openPanel();return'Voici l\'onglet '+quoi+'.'}throw new Error('outil inconnu')},
+ vue({mode}){if(mode==='plan'){setMode('plan');return'Vue en plan.'}if(mode==='visite'){setMode('visit');setTimeout(()=>{try{startTour()}catch(e){}},400);return'Visite guidée lancée.'}if(['rue','ciel','cour'].includes(mode)){setCam(mode);return'Vue '+({rue:'depuis la rue',ciel:'du ciel',cour:'depuis la cour'})[mode]+'.'}setMode('orbit');camHome();return'Vue 3D.'},
+ etat(){return agState()}};
+/* agrandir ou réduire en poussant le mur commun, comme à la main en mode Plan */
+function agResize(L,r,ax,dl){if(Math.abs(dl)<.001)return[];const P=ax==='x'?['x','w','y','d']:['y','d','x','w'],lim=ax==='x'?S.plot.w:S.plot.d,ov=q=>Math.min(q[P[2]]+q[P[3]],r[P[2]]+r[P[3]])-Math.max(q[P[2]],r[P[2]])>.05;
+ const tryEnd=end=>{const edge=end?r[P[0]]+r[P[1]]:r[P[0]];const nb=L.rooms.filter(q=>q!==r&&ov(q)&&Math.abs((end?q[P[0]]:q[P[0]]+q[P[1]])-edge)<EPS);
+  const newEdge=end?edge+dl:edge-dl;if(newEdge<(ax==='x'?0:-1.5)-EPS||newEdge>lim+EPS)return null;
+  if(dl>0&&nb.some(q=>q[P[1]]-dl<1))return null;
+  // pièces qui ne touchent pas le mur mais seraient chevauchées
+  const span=end?[edge,newEdge]:[newEdge,edge];if(dl>0&&L.rooms.some(q=>q!==r&&!nb.includes(q)&&ov(q)&&q[P[0]]<span[1]-EPS&&q[P[0]]+q[P[1]]>span[0]+EPS))return null;
+  nb.forEach(q=>{if(end){q[P[0]]=+(q[P[0]]+dl).toFixed(3);q[P[1]]=+(q[P[1]]-dl).toFixed(3)}else q[P[1]]=+(q[P[1]]-dl).toFixed(3)});
+  if(!end)r[P[0]]=+(r[P[0]]-dl).toFixed(3);r[P[1]]=+(r[P[1]]+dl).toFixed(3);return nb.map(q=>q.name)};
+ return tryEnd(true)||tryEnd(false)||(()=>{r[P[1]]=+Math.max(.8,Math.min(r[P[1]]+dl,lim-r[P[0]])).toFixed(3);return[]})()}
+function agFind(p){if(!p)return null;const x=allRooms().find(x=>x.r.id===p);if(x)return x;return agRoom(agNorm(p),{pron:true})}
+function agPick(p){const all=allRooms().filter(x=>real(x.r));if(!p||p==='toutes'||p==='partout')return all;if(p==='seches')return all.filter(x=>!TYPES[x.r.type].wet);if(p==='humides')return all.filter(x=>TYPES[x.r.type].wet);if(TYPES[p])return all.filter(x=>x.r.type===p);
+ if(/^niveau:\d$/.test(p))return all.filter(x=>x.li===+p.slice(7));const x=agFind(p);return x?[x]:[]}
+function agPlural(L,p){if(L.length===1)return`« ${L[0].r.name} »`;if(p&&TYPES[p])return`les ${L.length} pièces « ${TYPES[p].n.toLowerCase()} »`;return p==='seches'?`les ${L.length} pièces sèches`:`les ${L.length} pièces`}
+function agState(){const B=BUD;return{terrain:`${S.plot.w} × ${S.plot.d} m`,lieu:placeName(),niveaux:S.levels.map((L,li)=>({niveau:li,nom:li?'R+'+li:'RDC',pieces:L.rooms.map(r=>({id:r.id,nom:r.name,type:r.type,largeur:r.w,profondeur:r.d,sol:r.floor}))})),famille:S.pers||null,standing:S.standing,mode:S.mode,menuiseries:S.menuis,plafond:S.ceil,options:Object.keys(S.opts||{}).filter(k=>S.opts[k]),budget_total_fcfa:Math.round(B.tot),surface_m2:Math.round(allRooms().filter(x=>real(x.r)).reduce((a,x)=>a+x.r.w*x.r.d,0))}}
+async function agPlace(nom){const q=agNorm(nom);if(q.length<3)return null;let L;try{L=await getLieux()}catch(e){return null}let best=null;
+ for(const x of L.p){const n=agNorm(x[0]);if(n===q&&(!best||x[5]>best[5]||(x[4]&&!best[4])))best=x}
+ if(!best)for(const x of L.p){if(x.k.startsWith(q+' ')&&(!best||x[5]>best[5]))best=x}
+ return best?{name:best[0]+(best[7]&&best[7]!==best[0]?', '+best[7]:''),short:best[0],lat:best[1],lon:best[2],region:L.regions[best[3]],z:best[4]?15:[15,14,13,12][best[5]]}:null}
+
+/* ---------- compréhension intégrée ---------- */
+const V_ADD=/\b(ajoute[rsz]?|rajoute[rsz]?|ajout|mets?|mettre|cree[rsz]?|creer|construi[rst]e?|il (me|nous) faut|il faut|je veux|on veut|j aimerais|je voudrais|voudrais|veux|prevoi[rst]|prevoir|installe[rsz]?|place[rsz]?|ajouter|avec|une autre|un autre|encore)\b/;
+const V_DEL=/\b(supprime[rsz]?|supprimer|enleve[rsz]?|enlever|retire[rsz]?|retirer|efface[rsz]?|effacer|sans|pas de|plus besoin|elimine[rsz]?)\b/;
+const V_BIG=/\b(agrandi[rst]?|agrandir|elargi[rst]?|elargir|allonge[rsz]?|plus grande?s?|plus large)\b/;
+const V_SMALL=/\b(redui[rst]?|reduire|retreci[rst]?|retrecir|plus petite?s?|moins grande?s?|diminue[rsz]?)\b/;
+const V_CHG=/\b(transforme[rsz]?|transformer|change[rsz]?|changer|converti[rst]?|convertir|remplace[rsz]?|remplacer|fai[st] de|devient|devienne)\b/;
+const V_MOVE=/\b(deplace[rsz]?|deplacer|descend[sre]?|monte[rsz]?|bouge[rsz]?)\b/;
+function agSplit(t){return t.split(/\s*(?:\s,\s|\.(?!\d)|\bpuis\b|\bensuite\b|\bet aussi\b|\baussi\b)\s*/).flatMap(c=>c.split(/\s+et\s+(?=(?:un|une|des|le|la|les|l|mets?|ajoute|supprime|enleve|agrandis|reduis|change|peins|la facade|le sol|pas|sans|\d)\b)/)).map(s=>s.trim()).filter(Boolean)}
+function agParse(raw){const t0=agNorm(raw),acts=[],unk=[];let prevVerb=null;
+ // phrase « projet complet » : famille, terrain, lieu, budget dans n'importe quel ordre
+ for(const c of agSplit(t0)){const r=agClause(c,prevVerb);if(r.verb)prevVerb=r.verb;if(r.acts.length)acts.push(...r.acts);else unk.push(c)}
+ const seen=new Set();return{acts:acts.filter(a=>{const k=a.f+JSON.stringify(a.a);if(a.f!=='ajouter_piece'&&seen.has(k))return false;seen.add(k);return true}),unk}}
+function agClause(t,prevVerb){const acts=[],push=(f,a)=>acts.push({f,a});let verb=V_DEL.test(t)?'del':V_BIG.test(t)?'big':V_SMALL.test(t)?'small':V_CHG.test(t)?'chg':V_MOVE.test(t)?'move':V_ADD.test(t)?'add':null;const v=verb||prevVerb;
+ // annuler, aide
+ if(/^(annule[rz]?|annulation|reviens? en arriere|retour en arriere|defai[st]s?|undo)\b/.test(t))return{acts:[{f:'annuler',a:{}}],verb};
+ if(/\b(aide|que (peux|sais) tu faire|comment (ca marche|faire)|exemples?)\b/.test(t))return{acts:[{f:'aide',a:{}}],verb};
+ // questions
+ if(/\b(combien|quel|quelle|quels|quelles|c est quoi|est ce que)\b/.test(t)&&!/\b(ajoute|mets|supprime|enleve)\b/.test(t)){
+  if(/\b(chambres?)\b/.test(t)&&/\bcombien\b/.test(t))return{acts:[{f:'q_pieces',a:{}}],verb};
+  if(/\b(risques?|dangers?|inond|chaleur)\b/.test(t))return{acts:[{f:'q_risques',a:{}}],verb};
+  if(/\b(surface|m2|metres? carres?)\b/.test(t))return{acts:[{f:'q_surface',a:{}}],verb};
+  if(/\b(prix|cout|coute|budget|combien|cher|total|mensualite)\b/.test(t))return{acts:[{f:'q_budget',a:{}}],verb}}
+ // vues et outils
+ if(/\b(visite|visiter|fais moi visiter|faire le tour)\b/.test(t))return{acts:[{f:'vue',a:{mode:'visite'}}],verb};
+ if(/\b(vue|montre|affiche|voir|regarder)\b/.test(t)||/^(plan|vue)/.test(t)){if(/\bdu ciel|d en haut|de dessus|aerienne\b/.test(t))return{acts:[{f:'vue',a:{mode:'ciel'}}],verb};if(/\b(de la |depuis la )?rue\b/.test(t))return{acts:[{f:'vue',a:{mode:'rue'}}],verb};if(/\bcour\b/.test(t))return{acts:[{f:'vue',a:{mode:'cour'}}],verb};if(/\bplan\b/.test(t)&&!/\bplan type\b/.test(t))return{acts:[{f:'vue',a:{mode:'plan'}}],verb};if(/\b3d\b/.test(t))return{acts:[{f:'vue',a:{mode:'3d'}}],verb}}
+ const OPEN=[['plan',/\b(importer?|j ai) (mon |un |le )?plan|plan de l architecte|photo du plan\b/],['dossier',/\b(dossier|pdf|imprimer|resume)\b/],['financement',/\b(financ|credit|pret|banque|mensualit|epargne)/],['chantier',/\b(chantier|suivi des travaux|suivre les travaux)\b/],['devis',/\b(devis|macon|artisan)\b/],['conseils',/\b(demarches?|autorisation|permis|titre foncier|conseils?|arnaques?)\b/],['projets',/\b(mes projets|autre projet|nouveau projet)\b/],['risques',/\b(risques?|inondation|harmattan)\b/],['budget',/\b(detail du budget|onglet budget)\b/]];
+ if(/\b(ouvre|ouvrir|montre|affiche|aller|va|voir|je veux|comment|aide moi a|faire)\b/.test(t)||!verb)for(const[k,re]of OPEN)if(re.test(t)&&!/\b(ajoute|chambre|salon|cuisine)\b/.test(t))return{acts:[{f:'ouvrir',a:{quoi:k}}],verb};
+ // famille
+ let m=t.match(/\b(?:nous sommes|on est|famille de|pour|nous serons|on sera)\s+(\d+)\s*(?:personnes?|membres?|enfants?)?\b/);if(m&&(/personne|famille|sommes|on est|serons|sera/.test(t)))push('famille',{personnes:+m[1]});
+ else if((m=t.match(/\b(\d+)\s*personnes?\b/)))push('famille',{personnes:+m[1]});
+ // budget
+ m=t.match(/(\d+(?:\.\d+)?)\s*(millions?|m|mf|mfcfa|million de|millions de)\b/);let amt=m?+m[1]*1e6:null;if(!amt){m=t.match(/\b(\d{7,10})\b/);if(m)amt=+m[1]}
+ if(amt&&(/\b(budget|depasser|moins de|maximum|max|pas plus|fcfa|francs|cfa|millions?|j ai|dispose)\b/.test(t)))push('budget_cible',{montant:amt});
+ // terrain
+ if(/\b(terrain|parcelle|lot)\b/.test(t)){const d=agDims(t);if(d)push('terrain',{largeur:Math.min(d[0],d[1]),profondeur:Math.max(d[0],d[1])})}
+ // lieu
+ m=t.match(/\b(?:a|au|aux|sur|vers|dans|lieu|ville|quartier|situe a|construi[rst]e? a)\s+([a-z][a-z -]{2,40})$/)||t.match(/\b(?:je construis|on construit|terrain est|maison est|j habite|nous habitons|situe|situee)\s+(?:a|au|aux|sur|dans)\s+([a-z][a-z -]{2,40})/);
+ if(m&&!/\b(etage|rez|rdc|salon|chambre|cuisine|cour|rue|terrain|maison|droite|gauche|cote|fond|haut|bas|million|partout|toute?s?)\b/.test(m[1]))push('lieu',{nom:m[1].replace(/\b(dans|avec|pour|et)\b.*$/,'').trim()});
+ // niveaux
+ if(/\b(plain pied|un seul niveau|sans etage|pas d etage)\b/.test(t)&&!/\b(chambre|salon)\b/.test(t))push('niveaux',{nombre:1});
+ else if((m=t.match(/\b(?:maison |un |une |en |passe(?:r)? en |faire un )r\s*\+\s*(\d)\b/))&&!agType(t))push('niveaux',{nombre:+m[1]+1});
+ else if(/\betages?\b/.test(t)&&!agType(t)&&!AG_FLOORS.some(f=>f[1].test(t))){
+  m=t.match(/\b(\d)\s*etages?\b/);
+  if(v==='del'||/\bmoins d un etage|un etage de moins\b/.test(t))push('niveaux',{nombre:S.levels.length-1});
+  else if(m&&v!=='add')push('niveaux',{nombre:+m[1]+1});
+  else if(v==='add'||/\b(un etage de plus|monter d un etage|surelever)\b/.test(t))push('niveaux',{nombre:S.levels.length+(m?+m[1]:1)})}
+ // plan type
+ if(/\bplan type|modele|plan de base|repartir de zero\b/.test(t)){const k=/boutique|commerce/.test(t)?'shop':/plain pied/.test(t)?'plain':/r\s*\+\s*2/.test(t)?'r2':'ref';push('plan_type',{modele:k});return{acts,verb}}
+ // standing, mode, finitions
+ if(/\b(haut standing|luxe|luxueu|haut de gamme|prestige|tres beau)\b/.test(t))push('finitions',{standing:'haut'});
+ else if(/\b(economique|eco|pas cher|moins cher|petit budget|simple|basique|bas de gamme)\b/.test(t)&&!amt)push('finitions',{standing:'eco'});
+ else if(/\b(standing moyen|moyen de gamme|standard|milieu de gamme|moyen)\b/.test(t))push('finitions',{standing:'moyen'});
+ if(/\b(tacheron|macon independant|artisan)\b/.test(t)&&!/devis/.test(t))push('finitions',{mode:'tacheron'});else if(/\b(entreprise|societe|btp)\b/.test(t))push('finitions',{mode:'entreprise'});
+ if(/\b(fenetres?|menuiseries?|baies?|vitres?|portes? fenetres?)\b/.test(t)){const k=/\bpvc\b/.test(t)?'pvc':/\bbois\b/.test(t)?'bois':/\bnoir/.test(t)?'alu-noir':/\b(bronze|marron)\b/.test(t)?'alu-bronze':/\b(alu|aluminium|blanc)/.test(t)?'alu-blanc':null;if(k)push('finitions',{menuiseries:k})}
+ if(/\b(faux plafond|plafonds?)\b/.test(t)){const k=/\bstaff|decoratif|spots?\b/.test(t)?'staff':/\b(sans|pas de|aucun)\b/.test(t)?'aucun':'platre';push('finitions',{plafond:k})}
+ if(/\b(peinture lavable|lavable)\b/.test(t))push('finitions',{peinture_qualite:'lavable'});else if(/\b(stuc|peinture decorative)\b/.test(t))push('finitions',{peinture_qualite:'deco'});
+ const col=agColor(t);
+ if(/\b(facade|exterieur|dehors|crepi)\b/.test(t)&&col)push('finitions',{facade:col});
+ else if(/\b(encadrements?|accents?|bandeaux?)\b/.test(t)&&col)push('finitions',{accent:col});
+ // options, protections, équipements
+ {let t2=t;for(const k of['chauffe','solaire','reservoir','portail','r2','cour']){const re=AG_OPT.find(o=>o[0]===k)[1];if(re.test(t2)){push('option',{id:k,actif:v!=='del'});t2=t2.replace(re,' ')}}}
+ if(/\b(proteg|protections?|securise|renforce)/.test(t)&&!/\bfondations?\b/.test(t)&&!AG_OPT.some(o=>o[1].test(t)))push('protections',{choix:v==='del'?'aucune':/\btoutes?\b/.test(t)?'toutes':'reco'});
+ for(const[k,re]of AG_EQ)if(re.test(t)){const ty=agType(t);const sc=/\b(partout|toute la maison|toutes les pieces)\b/.test(t)?'toutes':ty&&/\b(toutes|tous|les)\b/.test(t)?ty:ty?(agRoom(t)?.r.id||ty):(k==='clim'?'chambre':'toutes');push('equipement',{cle:k,actif:v!=='del',pieces:sc})}
+ // sols et peinture des pièces
+ const fl=AG_FLOORS.find(f=>f[1].test(t));
+ if(fl&&!/\bcour\b/.test(t)){const ty=agType(t);const sc=/\b(partout|toute la maison|toutes les pieces|tout)\b/.test(t)?'toutes':ty&&/\b(toutes|tous|les|des|dans les)\b/.test(t)?ty:ty?(agRoom(t)?.r.id||ty):(lvOnly(t)??'seches');push('sol',{sol:fl[0],pieces:sc})}
+ if(col&&/\b(peins?|peindre|peinture|murs?|couleur|repeins?)\b/.test(t)&&!/\b(facade|exterieur|encadrement)\b/.test(t)){const ty=agType(t);const sc=/\b(partout|toute la maison|toutes)\b/.test(t)&&!ty?'toutes':ty&&/\b(toutes|tous|les)\b/.test(t)?ty:ty?(agRoom(t)?.r.id||ty):(sel||'toutes');push('peinture',{couleur:col,pieces:sc})}
+ // pièces
+ const ty=agType(t);
+ if(ty&&!acts.some(a=>['sol','peinture','equipement'].includes(a.f))){
+  const lv=agLevel(t),dims=agDims(t);
+  if(v==='del'){const x=agRoom(t);if(x)push('supprimer_piece',{piece:x.r.id});else unknownRoom(acts,t)}
+  else if(v==='big'||v==='small'){const x=agRoom(t);if(x){m=t.match(/\bde\s+(\d+(?:\.\d+)?)\s*(m|metres?|cm)?\b/);let dl=m?+m[1]*(m[2]==='cm'?.01:1):.5;if(v==='small')dl=-dl;const a=x.r.w>=x.r.d?{largeur:(dl>0?'+':'')+dl}:{profondeur:(dl>0?'+':'')+dl};if(/\b(largeur|plus large)\b/.test(t))Object.assign(a,{largeur:(dl>0?'+':'')+dl,profondeur:undefined});push('modifier_piece',{piece:x.r.id,...a})}}
+  else if(v==='chg'||/\ben (un |une )?(chambre|salon|bureau|cuisine|rangement|boutique|salle|wc|patio)\b/.test(t)&&/\b(transforme|change|fai[st])\b/.test(t)){const mm=t.match(/\ben\s+(?:un |une )?(.+)$/);const to=mm&&agType(mm[1]);const x=agRoom(mm?t.slice(0,mm.index):t);if(x&&to)push('modifier_piece',{piece:x.r.id,type:to});else if(x&&mm){const nm=raw0(mm[1]);push('modifier_piece',{piece:x.r.id,nom:nm})}}
+  else if(v==='move'&&lv!=null){const x=agRoom(t.replace(/\b(a l etage|au rdc|au rez de chaussee|en haut|en bas|au \d+ e? etage)\b/g,''));if(x)push('modifier_piece',{piece:x.r.id,niveau:lv})}
+  else if(dims&&(/\b(fait|fera|mesure|doit faire|passe a)\b/.test(t)||!verb&&(agRoom(t)||{}).how)){const x=agRoom(t);if(x)push('modifier_piece',{piece:x.r.id,largeur:dims[0],profondeur:dims[1]})}
+  else if(v==='add'||!verb&&(dims||/^(une?|des|\d+)\b/.test(t))){
+   let n=1;m=t.match(new RegExp('\\b(\\d+)\\s+(?:autres?\\s+)?(?:grandes?\\s+|petites?\\s+)?'+AG_TYPES.find(a=>a[0]===ty)[1].source));if(m&&+m[1]<=8)n=+m[1];
+   for(let i=0;i<n;i++)push('ajouter_piece',{type:ty,niveau:lv,largeur:dims?dims[0]:undefined,profondeur:dims?dims[1]:undefined});
+   if(ty==='chambre'&&/\b(suite parentale|avec (sa |une )?salle (de bain|d eau)|salle de bain privee)\b/.test(t))acts.push({f:'suite',a:{}})}
+  else if(dims){const x=agRoom(t);if(x)push('modifier_piece',{piece:x.r.id,largeur:dims[0],profondeur:dims[1]})}}
+ else if(!ty&&(v==='big'||v==='small')&&/\b(la|le|cette|elle)\b/.test(t)){const x=agRoom(t,{pron:true});if(x){const dl=v==='big'?.5:-.5;push('modifier_piece',{piece:x.r.id,largeur:(dl>0?'+':'')+dl})}}
+ return{acts,verb}}
+function lvOnly(t){const l=agLevel(t);return l==null?null:'niveau:'+l}
+function raw0(s){return s.trim().replace(/^./,c=>c.toUpperCase())}
+function unknownRoom(acts,t){const ty=agType(t);acts.push({f:'msg',a:{t:`Je ne trouve pas de pièce « ${ty?TYPES[ty].n.toLowerCase():t} » dans la maison.`}})}
+
+/* ---------- exécution ---------- */
+async function agRun(acts){const out=[];for(const{f,a}of acts){try{
+  if(f==='aide'){out.push(AG_HELP);continue}
+  if(f==='msg'){out.push(a.t);continue}
+  if(f==='suite'){const r=sel&&findRoom(sel);if(r&&addEnsuite(sel)!==false)out.push('Salle d\'eau privée ajoutée à '+r.r.name+'.');continue}
+  if(f==='q_budget'){const B=BUD,m2=agState().surface_m2;out.push(`Budget estimé : ${MF(B.tot)} FCFA pour ${m2} m² habitables, soit ${fr(B.tot/Math.max(1,m2)/1000,0)} 000 FCFA le m². Détail dans l'onglet Budget.`);continue}
+  if(f==='q_pieces'){const s=ST;out.push(`${s.ch} chambres, ${s.sdb} salles d'eau, ${s.wc} WC, sur ${S.levels.length} niveau${S.levels.length>1?'x':''}.`);continue}
+  if(f==='q_surface'){out.push(`Surface habitable : ${agState().surface_m2} m² sur un terrain de ${S.plot.w} × ${S.plot.d} m.`);continue}
+  if(f==='q_risques'){const ev=riskEval(),top=RISKS.filter(k=>ev[k.k]&&ev[k.k].lvl!=='Maîtrisé').sort((a,b)=>ev[a.k].f-ev[b.k].f).slice(0,3).map(k=>k.n.toLowerCase());out.push(top.length?`À ${placeName()}, les points les moins protégés sont : ${top.join(' ; ')}. Dites « protège la maison » pour ajouter les protections conseillées.`:'Aucun risque élevé non protégé. Le détail est dans l\'onglet Risques.');continue}
+  const r=await A[f](a);if(r)out.push(r)}catch(e){out.push('Impossible : '+(e.message||e))}}
+ return out}
+function agBegin(){AG.u0=UNDO.length;snap()}
+function agEnd(changed){if(!changed){if(UNDO.length>AG.u0)UNDO.length=AG.u0;updUR();return}
+ if(UNDO.length>AG.u0+1)UNDO.length=AG.u0+1;REDO.length=0;fixUid();commit();renderPanel();renderLv();updUR();if(UI.mode==='plan')fitOrtho()}
+const AG_HELP='Exemples : « ajoute une chambre de 4 sur 3 à l\'étage », « supprime le bureau », « agrandis le salon d\'un mètre », « transforme la chambre 3 en bureau », « du marbre dans le salon », « peins les chambres en bleu clair », « la clim dans toutes les chambres », « des panneaux solaires », « façade ocre », « fenêtres en alu noir », « passe en R+2 », « terrain de 12 sur 20 », « je construis à Thiès », « je ne veux pas dépasser 40 millions », « combien ça coûte ? », « fais-moi visiter ».';
+
+/* ---------- Claude comme cerveau (dans Claude seulement) ---------- */
+const AG_TOOLS=()=>{const ty=Object.keys(TYPES),fl=Object.keys(FLOORS).filter(k=>k!=='sable'),pc={type:'string',description:'id de pièce (ex. r104) ou nom ; ou "toutes", "seches", "humides", un type, ou "niveau:N"'};
+ const T=(name,description,properties,required,fn)=>({name,description,inputSchema:{type:'object',properties,required:required||[]},execute:async i=>{AG.changed=AG.changed||!['etat'].includes(name);return String(await fn(i))}});
+ return[T('etat','Lire le projet actuel : terrain, niveaux, pièces avec leurs id, budget.',{},[],()=>JSON.stringify(agState())),
+ T('ajouter_piece','Ajouter une pièce sur un niveau (0 = RDC). Dimensions en mètres.',{type:{type:'string',enum:ty},niveau:{type:'integer'},largeur:{type:'number'},profondeur:{type:'number'},nom:{type:'string'}},['type'],A.ajouter_piece),
+ T('supprimer_piece','Supprimer une pièce.',{piece:{type:'string'}},['piece'],A.supprimer_piece),
+ T('modifier_piece','Modifier une pièce : dimensions (nombre, ou "+1"/"-0.5" relatif), type, nom, sol, couleur des murs, niveau (déplacer).',{piece:{type:'string'},largeur:{type:['number','string']},profondeur:{type:['number','string']},type:{type:'string',enum:ty},nom:{type:'string'},sol:{type:'string',enum:fl},peinture:{type:'string',description:'couleur en français ou #hex'},niveau:{type:'integer'}},['piece'],A.modifier_piece),
+ T('niveaux','Fixer le nombre de niveaux (1 = plain-pied, 2 = R+1…, max 4).',{nombre:{type:'integer'}},['nombre'],A.niveaux),
+ T('plan_type','Remplacer le plan par un plan type adapté au terrain.',{modele:{type:'string',enum:Object.keys(TPL)}},['modele'],A.plan_type),
+ T('terrain','Changer les dimensions du terrain (le plan est réadapté).',{largeur:{type:'number'},profondeur:{type:'number'}},['largeur','profondeur'],A.terrain),
+ T('finitions','Réglages généraux.',{standing:{type:'string',enum:Object.keys(STAND)},menuiseries:{type:'string',enum:Object.keys(MENUIS)},facade:{type:'string'},accent:{type:'string'},plafond:{type:'string',enum:Object.keys(CEIL)},peinture_qualite:{type:'string',enum:Object.keys(PAINTQ)},mode:{type:'string',enum:['tacheron','entreprise']}},[],A.finitions),
+ T('sol','Poser un sol dans des pièces.',{sol:{type:'string',enum:fl},pieces:pc},['sol'],A.sol),
+ T('peinture','Peindre les murs intérieurs.',{couleur:{type:'string'},pieces:pc},['couleur'],A.peinture),
+ T('equipement','Ajouter ou retirer un équipement (clim, ventilo, lit, armoire, tv, canape…) dans des pièces.',{cle:{type:'string'},actif:{type:'boolean'},pieces:pc},['cle','actif'],A.equipement),
+ T('option','Options de la maison.',{id:{type:'string',enum:OPTS.map(o=>o.id)},actif:{type:'boolean'}},['id','actif'],A.option),
+ T('protections','Protections contre les risques du terrain.',{choix:{type:'string',enum:['reco','toutes','aucune']}},['choix'],A.protections),
+ T('famille','Taille de la famille.',{personnes:{type:'integer'}},['personnes'],A.famille),
+ T('lieu','Changer le lieu (ville, village ou quartier du Sénégal).',{nom:{type:'string'}},['nom'],A.lieu),
+ T('budget_cible','Ajuster standing, plafond et peinture pour approcher un budget en FCFA.',{montant:{type:'number'}},['montant'],A.budget_cible),
+ T('ouvrir','Ouvrir un outil ou un onglet.',{quoi:{type:'string',enum:['dossier','financement','chantier','devis','conseils','plan','projets','lieu','risques','budget','pieces','etages','finitions','affichage']}},['quoi'],A.ouvrir),
+ T('vue','Changer la vue.',{mode:{type:'string',enum:['3d','plan','visite','rue','ciel','cour']}},['mode'],A.vue)]};
+async function agClaude(text){const s=AG.sample;const sys=`Tu es l'assistant d'un configurateur de maison au Sénégal (prix en FCFA). L'utilisateur décrit ce qu'il veut ; tu modifies le projet avec les outils, puis tu réponds en français, en 1 à 3 phrases simples, ce que tu as fait (sans jargon). Appelle d'abord « etat » si tu as besoin des id des pièces. Si la demande est impossible ou floue, dis-le et propose une solution. Les dimensions sont en mètres, le niveau 0 est le rez-de-chaussée. Ne parle jamais de tes outils.`;
+ const msgs=AG.hist.slice(-6).concat([{role:'user',content:sys+'\n\nProjet actuel (résumé) : '+JSON.stringify({terrain:`${S.plot.w}×${S.plot.d}`,niveaux:S.levels.length,budget:MF(BUD.tot),lieu:placeName()})+'\n\nDemande : '+text}]);
+ AG.changed=false;const r=await s(msgs,{tools:AG_TOOLS(),cache:false,onText:({text})=>agLive(text)});return r.text}
+
+/* ---------- interface ---------- */
+function agUI(){if($('#agx'))return;const w=document.createElement('div');w.id='agw';w.innerHTML=`<button id="agb" aria-haspopup="dialog"><span class="agi">✦</span><span>Dites ce que vous voulez…</span></button>`;$('#stage').appendChild(w);
+ const d=document.createElement('div');d.id='agx';d.hidden=true;d.setAttribute('role','dialog');d.setAttribute('aria-label','Assistant');
+ d.innerHTML=`<div class="agh"><b>Assistant</b><small id="agm"></small><button class="btn" data-ag="close" aria-label="Fermer">✕</button></div><div id="agl" aria-live="polite"></div><div id="ags"></div><form id="agf"><textarea id="agt" rows="1" placeholder="Ex. : ajoute une chambre de 4 sur 3 à l'étage" aria-label="Votre demande"></textarea><button type="button" id="agmic" class="btn" aria-label="Dicter" hidden>🎤</button><button type="submit" class="btn a" aria-label="Envoyer">➤</button></form>`;
+ $('#stage').appendChild(d);
+ $('#agb').addEventListener('click',()=>agOpen(true));
+ d.addEventListener('click',e=>{const b=e.target.closest('[data-ag]');if(!b)return;const a=b.dataset.ag;if(a==='close')agOpen(false);else if(a==='undo'){undo();b.disabled=true;b.textContent='Annulé';}else if(a==='ex'){$('#agt').value=b.textContent;agSend()}});
+ $('#agf').addEventListener('submit',e=>{e.preventDefault();agSend()});
+ $('#agt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();agSend()}else if(e.key==='Escape'){agOpen(false)}});
+ $('#agt').addEventListener('input',e=>{e.target.style.height='auto';e.target.style.height=Math.min(120,e.target.scrollHeight)+'px'});
+ agSugg();agBrains()}
+function agOpen(on){AG.open=on;$('#agx').hidden=!on;$('#agw').hidden=on;$('#stage').classList.toggle('ago',on);if(on){setTimeout(()=>$('#agt').focus(),30);if(!$('#agl').children.length)agMsg('a',`Bonjour ! Décrivez ce que vous voulez, je m'occupe du reste. Tout reste modifiable à la main, et un geste annule.`)}}
+function agSugg(){const ex=allRooms().length?['Ajoute une chambre à l\'étage','Du marbre dans le salon','La clim dans toutes les chambres','Je ne veux pas dépasser 40 millions','Combien ça coûte ?','Fais-moi visiter']:[];$('#ags').innerHTML=ex.map(x=>`<button class="agc" data-ag="ex">${esc(x)}</button>`).join('')}
+function agMsg(who,text,undoable){const l=$('#agl'),m=document.createElement('div');m.className='agmsg '+who;const p=document.createElement('div');p.className='agbub';p.textContent=text;m.appendChild(p);
+ if(undoable){const b=document.createElement('button');b.className='btn agu';b.dataset.ag='undo';b.textContent='↶ Annuler';m.appendChild(b)}l.appendChild(m);l.scrollTop=l.scrollHeight;return p}
+let agLiveEl=null;function agLive(t){if(!agLiveEl)agLiveEl=agMsg('a','…');agLiveEl.textContent=t||'…';$('#agl').scrollTop=1e6}
+async function agSend(){const t=$('#agt'),text=t.value.trim();if(!text||AG.busy)return;t.value='';t.style.height='';agMsg('u',text);AG.busy=true;$('#agm').textContent='Je m\'en occupe…';
+ try{const p=agParse(text);if(p.acts.length&&p.acts.every(a=>a.f==='annuler')){const ok=UNDO.length>0;undo();agMsg('a',ok?'Dernier changement annulé.':'Rien à annuler.');return}p.acts=p.acts.filter(a=>a.f!=='annuler');const sure=p.acts.length&&!p.unk.length;
+  if(sure||!AG.sample){
+   if(!p.acts.length){agMsg('a',AG.sample?'':`Je n'ai pas compris « ${text} ». ${AG_HELP}`);}
+   else{agBegin();const out=await agRun(p.acts);const ch=p.acts.some(a=>!/^(q_|aide|annuler|ouvrir|vue|msg)/.test(a.f));agEnd(ch);
+    if(p.unk.length)out.push(`Je n'ai pas compris : « ${p.unk.join(' », « ')} ».`);agMsg('a',out.join('\n'),ch);toast('<b>Assistant</b>'+esc(out[0]||''))}}
+  else{agBegin();agLiveEl=null;let txt;try{txt=await agClaude(text)}catch(e){txt=null;if(e&&e.code==='not_granted'){AG.sample=null;agBrainsMsg()}
+    if(!txt){const out=p.acts.length?await agRun(p.acts):[];agEnd(p.acts.length>0);agMsg('a',(out.join('\n')||`Je n'ai pas compris « ${text} ». ${AG_HELP}`),p.acts.length>0);return}}
+   agEnd(AG.changed);if(agLiveEl){agLiveEl.textContent=txt;if(AG.changed){const b=document.createElement('button');b.className='btn agu';b.dataset.ag='undo';b.textContent='↶ Annuler';agLiveEl.parentNode.appendChild(b)}}else agMsg('a',txt,AG.changed);
+   AG.hist.push({role:'user',content:text},{role:'assistant',content:txt||''})}}
+ catch(e){agMsg('a','Oups : '+(e.message||e));try{agEnd(false)}catch(_){}}
+ finally{AG.busy=false;$('#agm').textContent=AG.sample?'avec Claude':'';agSugg()}}
+function agBrainsMsg(){$('#agm').textContent=AG.sample?'avec Claude':''}
+function agBrains(){try{if(window.claude&&typeof claude.use==='function'){claude.use('sample').then(s=>{AG.sample=s||null;agBrainsMsg()},()=>{});claude.use('dictation').then(d=>{if(d){AG.dict=d;agMicSetup()}},()=>{})}}catch(e){}
+ if(!AG.dict&&(window.SpeechRecognition||window.webkitSpeechRecognition))agMicSetup()}
+function agMicSetup(){const b=$('#agmic');if(!b||b.dataset.ok)return;b.dataset.ok=1;b.hidden=false;let on=false,rec=null;
+ if(AG.dict){const d=AG.dict;d.onFinal(({text})=>{const t=$('#agt');t.value=(t.value+' '+text).trim()});d.onPartial(({text})=>{$('#agt').placeholder=text});d.onState(({state})=>{on=state==='listening';b.classList.toggle('rec',on);if(!on&&$('#agt').value.trim())agSend()});
+  b.addEventListener('click',()=>{if(on){d.stop().catch(()=>{})}else d.start().catch(e=>{if(e&&e.code==='not_granted')b.hidden=true})});return}
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ b.addEventListener('click',()=>{if(on&&rec){rec.stop();return}rec=new SR();rec.lang='fr-FR';rec.interimResults=true;rec.maxAlternatives=1;
+  rec.onresult=e=>{let f='',p='';for(const r of e.results)(r.isFinal?(f+=r[0].transcript):(p+=r[0].transcript));$('#agt').value=(f+p).trim()};
+  rec.onstart=()=>{on=true;b.classList.add('rec')};rec.onend=()=>{on=false;b.classList.remove('rec');if($('#agt').value.trim())agSend()};rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed')b.hidden=true};
+  try{rec.start()}catch(e){}})}
+
+window.__cfg={AG,agParse,agRun,agSend,agOpen,A,UL,ulImport,openPlanImport,ulCal,ulAddRoom,get camO(){return camO},openTools,openFin,openChantier,openDevis,openGuide,phases,validState,planIssues,dvPage,saveFile,soilOf,openWelcome,setLang,openPJ,packCode,unpackCode,pjAll,regInfo,openWiz,openDossier,makePages,presetState,selRoom:id=>{sel=id;UI.tab="piece";renderPanel();renderLv();commit()},openLieu,pickPt,get LM(){return LM},terrain,analyse,setSite,get ETU(){return ETU},get SITE(){return SITE},get TOUR(){return TOUR},buildTour,get S(){return S},get B(){return BUD},get ST(){return ST},setMode,UI,applyVis,commit,renderer,get scene(){return scene},get camP(){return camP},get ctlP(){return ctlP},setCam,preset,addLevel,addEnsuite,splitRoom,findRoom,REF:()=>REF};
 if(window.THREE&&THREE.OrbitControls){try{init()}catch(err){console.error(err);const l=$('#load');if(l){l.innerHTML='Le démarrage a échoué ('+esc(err.message||'erreur')+').<br><button class="btn a" style="margin-top:14px">Réinitialiser et recharger</button>';l.querySelector('button').addEventListener('click',()=>{try{localStorage.removeItem('r1cfg')}catch(e){}location.reload()})}}}else $('#load').textContent='Le moteur 3D n\'a pas pu se charger. Vérifiez la connexion et rechargez la page.';
 }else{const l=document.getElementById('load');l.innerHTML=(window.THREE?'Votre téléphone ou navigateur ne peut pas afficher la 3D (WebGL absent ou désactivé). Essayez avec Chrome ou Firefox à jour, ou sur un autre appareil.':'Le moteur 3D n\'a pas pu se charger. Vérifiez votre connexion internet puis réessayez.')+'<br><button class="btn a" style="margin-top:14px">Réessayer</button>';l.querySelector('button').addEventListener('click',()=>location.reload())}
 </script>
