@@ -2233,7 +2233,7 @@ function saveErr(err){const c=err&&err.code;if(c==='declined'||(err&&err.name===
 
 // --- lien public et ouverture d'un projet reçu par lien (#p=M1…) ---
 const IN_CLAUDE=/claude\.ai$|claudeusercontent|anthropic/.test(location.hostname)||location.protocol==='blob:'||location.protocol==='about:';
-const PUBLIC_URL='';// adresse du site public, renseignée à la mise en ligne
+const PUBLIC_URL='https://moustaphaadiop2001-prog.github.io/ma-maison-senegal/';// adresse du site public, renseignée à la mise en ligne
 function shareLink(code){if(!IN_CLAUDE&&/^https?:/.test(location.protocol))return location.origin+location.pathname+'#p='+code;if(PUBLIC_URL)return PUBLIC_URL+'#p='+code;return''}
 function hashImport(){const m=(location.hash||'').match(/^#p=(M1[A-Za-z0-9_-]{20,})/);if(!m)return false;
  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
