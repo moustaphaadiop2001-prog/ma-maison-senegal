@@ -1,0 +1,21 @@
+Ma maison au Sénégal, en 3D
+Copyright © 2026 diop (compte GitHub moustaphaadiop2001-prog). Tous droits réservés.
+
+Le code, les textes, la conception, les images et les assemblages de données de cet outil sont
+protégés par le droit d'auteur : loi sénégalaise n° 2008-09 du 25 janvier 2008 sur le droit d'auteur
+et les droits voisins, et conventions internationales (dont la Convention de Berne).
+
+Ce qui est permis : utiliser gratuitement l'outil en ligne à son adresse officielle,
+https://moustaphaadiop2001-prog.github.io/ma-maison-senegal/
+
+Ce qui est interdit sans l'autorisation écrite et préalable de l'auteur : copier, reproduire,
+modifier, traduire, redistribuer ou héberger ailleurs tout ou partie de ce dépôt, l'intégrer dans un
+autre produit ou service, ou s'en servir pour développer un produit similaire.
+Le fait que ce dépôt soit visible publiquement ne donne aucune de ces autorisations.
+
+Demande d'autorisation : contacter l'auteur par le questionnaire du site (avis.html).
+
+Exceptions : les bibliothèques du dossier vendor/ (three.js, Leaflet, jsPDF, pdf.js, police
+Hanken Grotesk) et les données publiques citées dans l'outil (ANSD, NASA POWER, Copernicus, JRC,
+Overture Maps / OpenStreetMap, etc.) restent sous leurs propres licences et ne sont pas couvertes
+par cette réserve.

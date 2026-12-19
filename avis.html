@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta name="copyright" content="© 2026 diop. Tous droits réservés.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Votre avis · Ma maison au Sénégal, en 3D</title>
 <meta property="og:title" content="Votre avis sur « Ma maison au Sénégal, en 3D »">
@@ -83,5 +84,6 @@ f.addEventListener('submit',e=>{e.preventDefault();const msg=texte(),u='https://
  document.getElementById('wa').href=u;window.__msg=msg;f.style.display='none';document.getElementById('ok').style.display='block';scrollTo(0,0);location.href=u});
 document.getElementById('cp').addEventListener('click',async()=>{const m=document.getElementById('cpm');try{await navigator.clipboard.writeText(window.__msg||texte());m.textContent='Copié. Collez-le dans un message WhatsApp ou un SMS.'}catch(e){m.textContent=window.__msg||texte()}});
 </script>
+<p style="text-align:center;color:#8a8175;font-size:12px;margin:24px 0 16px">© 2026 diop · Ma maison au Sénégal, en 3D · Tous droits réservés</p>
 </body>
 </html>
