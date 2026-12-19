@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="copyright" content="© 2026 diop. Tous droits réservés.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Votre avis · Ma maison au Sénégal, en 3D</title>
+<meta property="og:title" content="Votre avis sur « Ma maison au Sénégal, en 3D »">
+<meta property="og:description" content="6 questions, 2 minutes. Merci !">
+<meta property="og:image" content="accueil.jpg">
+<meta name="theme-color" content="#b44c25">
+<link rel="icon" href="icone-192.png">
+<link href="vendor/fonts.css" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f2,#1b1916);--card:light-dark(#fff,#24211d);--ink:light-dark(#1d1a16,#f1eadf);--mute:light-dark(#6d655a,#b3a998);--line:light-dark(#e6ded0,#3a352e);--acc:#b44c25;--soft:light-dark(#f6e7de,#3a2a22)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Hanken Grotesk",system-ui,sans-serif}
+main{max-width:620px;margin:0 auto;padding:22px 18px 60px}
+h1{font-size:28px;line-height:1.12;margin:6px 0 6px}
+.lead{color:var(--mute);margin:0 0 18px}
+fieldset{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px 16px;margin:14px 0}
+legend{font-weight:700;padding:0 4px}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.ch label{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 14px;border:2px solid var(--line);border-radius:12px;cursor:pointer;background:var(--bg)}
+.ch label:has(input:checked){border-color:var(--acc);background:var(--soft)}
+.ch input{accent-color:var(--acc);width:18px;height:18px}
+textarea,input[type=text]{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+.sm{font-size:14px;color:var(--mute);margin:4px 0 0}
+button{width:100%;min-height:56px;border:0;border-radius:14px;background:var(--acc);color:#fff;font:inherit;font-weight:700;font-size:18px;margin-top:10px;cursor:pointer}
+button:disabled{opacity:.6}
+#ok{display:none;text-align:center;padding:40px 10px}#ok b{font-size:26px;display:block;margin-bottom:8px}
+#err{display:none;color:light-dark(#b3261e,#ff8a80);margin-top:10px}
+a{color:var(--acc)}
+.btnl{display:inline-block;padding:10px 14px;border-radius:12px;border:1px solid #d9cdb8;background:#fff;color:inherit;font:inherit;font-weight:600;text-decoration:none;margin:4px 4px 0 0;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<form id="f">
+ <h1>Votre avis sur l'outil</h1>
+ <p class="lead">6 questions, environ 2 minutes. Seule la première est obligatoire. Merci !</p>
+
+ <fieldset><legend>1. Avez-vous compris tout seul comment utiliser l'outil ?</legend>
+  <div class="ch"><label><input type="radio" name="1. Compris seul" value="Oui, facilement" required>Oui, facilement</label><label><input type="radio" name="1. Compris seul" value="Oui, avec un peu de peine">Avec un peu de peine</label><label><input type="radio" name="1. Compris seul" value="Non">Non</label></div>
+  <textarea name="1. Où avez-vous bloqué ?" placeholder="Où avez-vous bloqué ? (facultatif)"></textarea></fieldset>
+
+ <fieldset><legend>2. Le budget vous paraît-il réaliste pour votre région ?</legend>
+  <div class="ch"><label><input type="radio" name="2. Budget" value="Réaliste">Réaliste</label><label><input type="radio" name="2. Budget" value="Trop haut">Trop haut</label><label><input type="radio" name="2. Budget" value="Trop bas">Trop bas</label><label><input type="radio" name="2. Budget" value="Je ne sais pas">Je ne sais pas</label></div>
+  <input type="text" name="2. Région ou ville" placeholder="Votre région ou ville (facultatif)"></fieldset>
+
+ <fieldset><legend>3. Quelle partie vous a été la plus utile ?</legend>
+  <div class="ch">
+   <label><input type="checkbox" name="3. Plus utile" value="Maison en 3D">Maison en 3D</label><label><input type="checkbox" name="3. Plus utile" value="Budget">Budget</label><label><input type="checkbox" name="3. Plus utile" value="Risques du terrain">Risques du terrain</label>
+   <label><input type="checkbox" name="3. Plus utile" value="Financement">Financement</label><label><input type="checkbox" name="3. Plus utile" value="Suivi de chantier">Suivi de chantier</label><label><input type="checkbox" name="3. Plus utile" value="Devis">Devis</label><label><input type="checkbox" name="3. Plus utile" value="Dossier PDF">Dossier PDF</label></div>
+  <input type="text" name="3. La moins utile" placeholder="Et la moins utile ? (facultatif)"></fieldset>
+
+ <fieldset><legend>4. Qu'est-ce qui manque pour que vous l'utilisiez vraiment pour construire ?</legend>
+  <textarea name="4. Ce qui manque" placeholder="Votre réponse"></textarea></fieldset>
+
+ <fieldset><legend>5. Sur quel téléphone l'avez-vous essayé ? Était-ce rapide ?</legend>
+  <div class="ch"><label><input type="radio" name="5. Vitesse" value="Rapide">Rapide</label><label><input type="radio" name="5. Vitesse" value="Un peu lent">Un peu lent</label><label><input type="radio" name="5. Vitesse" value="Très lent ou bloqué">Très lent ou bloqué</label></div>
+  <input type="text" name="5. Téléphone" placeholder="Modèle de téléphone, ex. Samsung A12 (facultatif)"></fieldset>
+
+ <fieldset><legend>6. Le recommanderiez-vous à quelqu'un qui construit ?</legend>
+  <div class="ch"><label><input type="radio" name="6. Recommande" value="Oui">Oui</label><label><input type="radio" name="6. Recommande" value="Peut-être">Peut-être</label><label><input type="radio" name="6. Recommande" value="Non">Non</label></div>
+  <textarea name="6. Pourquoi" placeholder="Pourquoi ? (facultatif)"></textarea></fieldset>
+
+ <fieldset><legend>Votre prénom (facultatif)</legend><input type="text" name="Prénom" placeholder="Pour savoir qui remercier"></fieldset>
+ <input type="hidden" name="Appareil" id="dev">
+ <button type="submit" id="go">Envoyer par WhatsApp</button>
+ <p class="sm" style="text-align:center;margin:8px 0 0">WhatsApp s'ouvre avec vos réponses déjà écrites : il ne reste qu'à toucher « Envoyer ».</p>
+ <p class="sm" style="text-align:center;margin-top:14px">Vos réponses sont envoyées seulement à la personne qui vous a partagé l'outil. <a href="./">Revenir à l'outil</a></p>
+</form>
+<div id="ok"><b>Dernière étape</b>Dans WhatsApp, touchez « Envoyer » pour transmettre vos réponses. Merci beaucoup !<p><a id="wa" class="btnl" href="#">Rouvrir WhatsApp</a> <button type="button" id="cp" class="btnl">Copier mes réponses</button></p><p class="sm" id="cpm"></p><p><a href="./">Revenir à l'outil</a> · <a href="avis.html">Modifier mes réponses</a></p></div>
+</main>
+<script>
+const WA_NUM='33753164140';
+document.getElementById('dev').value=navigator.userAgent.slice(0,160);
+const f=document.getElementById('f');
+function texte(){const g=new Map();for(const[k,v]of new FormData(f)){const t=String(v).trim();if(!t||k==='Appareil')continue;g.set(k,(g.has(k)?g.get(k)+', ':'')+t)}
+ const L=['*Avis sur Ma maison en 3D*'];for(const[k,v]of g)L.push(`${k} : ${v}`);return L.join('\n')}
+f.addEventListener('submit',e=>{e.preventDefault();const msg=texte(),u='https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(msg);
+ document.getElementById('wa').href=u;window.__msg=msg;f.style.display='none';document.getElementById('ok').style.display='block';scrollTo(0,0);location.href=u});
+document.getElementById('cp').addEventListener('click',async()=>{const m=document.getElementById('cpm');try{await navigator.clipboard.writeText(window.__msg||texte());m.textContent='Copié. Collez-le dans un message WhatsApp ou un SMS.'}catch(e){m.textContent=window.__msg||texte()}});
+</script>
+<p style="text-align:center;color:#8a8175;font-size:12px;margin:24px 0 16px">© 2026 diop · Ma maison au Sénégal, en 3D · Tous droits réservés</p>
+</body>
+</html>
