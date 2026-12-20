@@ -35,6 +35,13 @@ ol.q{padding-left:22px}ol.q li{margin:8px 0}
 ul.m{padding-left:0;list-style:none}ul.m li{padding:8px 0 8px 34px;position:relative;border-bottom:1px solid var(--line)}ul.m li:last-child{border:0}
 ul.m li::before{content:"";position:absolute;left:4px;top:13px;width:18px;height:18px;border:2px solid var(--acc);border-radius:5px}
 .note{color:var(--mute);font-size:14px}
+.go.alt{background:var(--card);color:var(--acc);border:2px solid var(--acc);box-shadow:none}
+.avbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(0,0,0,.12)}
+.avbar span{font-size:15px;color:var(--mute)}
+.avbar a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:14px;background:var(--acc);color:#fff;font-weight:700;font-size:17px;text-decoration:none}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.fin{background:var(--soft);border-radius:18px;padding:18px 16px 6px;margin:36px 0 12px}.fin h2{margin:0 0 6px}.fin p{margin:0}
+@media (max-width:480px){.avbar span{display:none}.avbar a{flex:1;justify-content:center}}
 @media (max-width:480px){.step{grid-template-columns:110px minmax(0,1fr);gap:12px}.step img{width:110px}}
 </style>
 <script>(function(){try{var h=location.hostname,u=navigator.userAgent||"";if(h!=="moustaphaadiop2001-prog.github.io"||navigator.webdriver||/bot|crawl|spider|headless|lighthouse/i.test(u))return;var e=encodeURIComponent,g=function(p,t,ev){new Image().src="https://mamaisonsenegal.goatcounter.com/count?p="+e(p)+"&t="+e(t)+(ev?"&e=true":"&r="+e(document.referrer)+"&q="+e(location.search)+"&s="+e(screen.width+","+screen.height+","+(window.devicePixelRatio||1)))+"&rnd="+Math.random().toString(36).slice(2)};g(location.pathname.replace(/^\/ma-maison-senegal/,"")||"/",document.title,0);if(/^#p=/.test(location.hash))g("lien-partage-ouvert","Ouverture d'un projet partag\u00e9",1);var k="r1gc1",n=function(){try{return JSON.parse(localStorage.getItem("r1projets")||"[]").length}catch(x){return 0}};if(!localStorage.getItem(k)){if(n()){localStorage.setItem(k,"1")}else{var c=function(){if(!localStorage.getItem(k)&&n()){localStorage.setItem(k,"1");g("projet-enregistre","Premier projet enregistr\u00e9 sur un appareil",1);clearInterval(iv)}},iv=setInterval(c,15000);addEventListener("pagehide",c)}}}catch(x){}})();</script>
@@ -46,7 +53,7 @@ ul.m li::before{content:"";position:absolute;left:4px;top:13px;width:18px;height
 </header>
 <main>
  <a class="go big" href="./">Ouvrir l'outil</a>
- <div class="box soft"><b>En bref.</b> Comptez 10 minutes. Aucune inscription, rien à installer, rien à payer. Ce que vous saisissez reste sur votre téléphone. Les montants sont des estimations : c'est justement ce que nous voulons vérifier avec vous.</div>
+ <div class="box soft"><b>En bref.</b> Comptez 10 minutes. Aucune inscription, rien à installer, rien à payer. Ce que vous saisissez reste sur votre téléphone. Les montants sont des estimations : c'est justement ce que nous voulons vérifier avec vous. <b>Après l'essai, touchez « Donner mon avis » en bas de l'écran.</b></div>
 
  <h2>La présentation en vidéo (1 min 30)</h2>
  <video controls playsinline preload="none" poster="guide/presentation.jpg" style="width:100%;max-width:360px;display:block;margin:0 auto;border-radius:16px;background:#1b1916"><source src="guide/presentation.mp4" type="video/mp4"></video>
@@ -70,7 +77,7 @@ ul.m li::before{content:"";position:absolute;left:4px;top:13px;width:18px;height
  </ul>
 
  <h2>Votre avis : 6 questions</h2>
- <a class="go big" href="avis.html">Donner mon avis (2 minutes)</a>
+ <a class="go big" href="avis.html?ref=guide-questions">Donner mon avis (2 minutes)</a>
  <p>Les questions ci-dessous sont dans le questionnaire. Vous préférez parler ? Répondez au message WhatsApp avec un vocal, c'est parfait aussi.</p>
  <div class="box"><ol class="q">
   <li>Avez-vous compris tout seul comment utiliser l'outil ? Où avez-vous bloqué ?</li>
@@ -87,9 +94,15 @@ ul.m li::before{content:"";position:absolute;left:4px;top:13px;width:18px;height
   <p><b>Si la 3D ne s'affiche pas :</b> mettez Chrome à jour ou essayez un autre téléphone, et dites-le nous dans la question 5.</p>
   <p style="margin-bottom:0"><b>Pour partager un projet :</b> « Projets » puis « Copier le message à envoyer ». La personne reçoit un lien qui ouvre votre maison.</p>
  </div>
- <a class="go big" href="./">Ouvrir l'outil</a>
+ <section class="fin">
+  <h2>Vous avez essayé ? Dernière étape</h2>
+  <p>Votre avis est ce qui nous aide le plus : 6 questions, 2 minutes, envoyées par WhatsApp. Même un « c'est trop compliqué » nous sert.</p>
+  <a class="go big" href="avis.html?ref=guide-fin">Donner mon avis</a>
+ </section>
+ <a class="go big alt" href="./">Pas encore essayé ? Ouvrir l'outil</a>
  <p class="note">Les montants sont des estimations à partir des prix relevés fin 2026 (ANSD et quincailleries) : ils ne remplacent pas le devis d'un professionnel.</p>
 </main>
 <p style="text-align:center;color:#8a8175;font-size:12px;margin:24px 0 16px">© 2026 diop · Ma maison au Sénégal, en 3D · Tous droits réservés</p>
+<nav class="avbar" aria-label="Votre avis"><span>Vous avez essayé l'outil ?</span><a href="avis.html?ref=guide-barre"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg>Donner mon avis</a></nav>
 </body>
 </html>

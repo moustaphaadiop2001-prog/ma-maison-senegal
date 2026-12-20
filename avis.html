@@ -81,7 +81,7 @@ document.getElementById('dev').value=navigator.userAgent.slice(0,160);
 const f=document.getElementById('f');
 function texte(){const g=new Map();for(const[k,v]of new FormData(f)){const t=String(v).trim();if(!t||k==='Appareil')continue;g.set(k,(g.has(k)?g.get(k)+', ':'')+t)}
  const L=['*Avis sur Ma maison en 3D*'];for(const[k,v]of g)L.push(`${k} : ${v}`);return L.join('\n')}
-f.addEventListener('submit',e=>{e.preventDefault();const msg=texte(),u='https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(msg);
+f.addEventListener('submit',e=>{e.preventDefault();try{localStorage.setItem('r1avis','envoye')}catch(x){}const msg=texte(),u='https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(msg);
  document.getElementById('wa').href=u;window.__msg=msg;f.style.display='none';document.getElementById('ok').style.display='block';scrollTo(0,0);location.href=u});
 document.getElementById('cp').addEventListener('click',async()=>{const m=document.getElementById('cpm');try{await navigator.clipboard.writeText(window.__msg||texte());m.textContent='Copié. Collez-le dans un message WhatsApp ou un SMS.'}catch(e){m.textContent=window.__msg||texte()}});
 </script>
