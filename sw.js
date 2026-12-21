@@ -1,5 +1,5 @@
 // Service worker : l'outil reste disponible sans connexion après une première visite.
-const V='maison-3c341111',CORE=['./','index.html','vendor/three.min.js','vendor/OrbitControls.js','vendor/fonts.css','accueil.jpg','icone-192.png','manifest.webmanifest'];
+const V='maison-1fda439f',CORE=['./','index.html','vendor/three.min.js','vendor/OrbitControls.js','vendor/fonts.css','accueil.jpg','icone-192.png','manifest.webmanifest'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(K=>Promise.all(K.filter(k=>k!==V&&k.startsWith('maison-')).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
